@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GorkhaChess | Online Chess Club &amp; Arena Community</title>
+  <meta name="description" content="GorkhaChess is an independent online chess club founded in Kathmandu, connecting Nepali Gorkhas worldwide and welcoming players everywhere.">
+  <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="logo">♞ GorkhaChess</a>
+  <nav>
+    <a href="#federation">Club</a>
+    <a href="#aniruddha">Aniruddha</a>
+    <a href="#games">Games</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">Independent Online Chess Club</p>
+    <h1>Gorkha spirit. <span>Global chess.</span></h1>
+    <p class="lead">Born in Kathmandu, built for Nepali Gorkhas serving across the world, and open to every chess player on the planet.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://discord.gg/VmXJREYVxS" target="_blank" rel="noopener">Join our Discord</a>
+      <a class="btn btn-gold" href="#" id="worldchess-link" target="_blank" rel="noopener">World Chess Club</a>
+      <a class="btn btn-outline" href="https://www.instagram.com/gorkhachess" target="_blank" rel="noopener">Instagram @gorkhachess</a>
+    </div>
+  </section>
+
+  <!-- 1. FEDERATION -->
+  <section id="federation" class="section">
+    <h2>GorkhaChess Federation</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Our Story</h3>
+        <p>GorkhaChess started in Kathmandu with a simple idea: give Nepali Gorkhas serving internationally a home on the 64 squares, wherever their posting takes them. Today we run regular online arenas, marathons and community nights, and players from any country are welcome at the board.</p>
+        <p>Whether you are a beginner learning the Italian Game or a titled player hunting for a tough arena, you belong here.</p>
+      </div>
+      <div class="card">
+        <h3>Join the Community</h3>
+        <p>One click and you are in:</p>
+        <div class="stack">
+          <a class="btn btn-primary block" href="https://discord.gg/VmXJREYVxS" target="_blank" rel="noopener">Discord Server</a>
+          <a class="btn btn-gold block" href="#" id="worldchess-link-2" target="_blank" rel="noopener">World Chess Club</a>
+          <a class="btn btn-outline block" href="https://www.instagram.com/gorkhachess" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ANIRUDDHA -->
+  <section id="aniruddha" class="section alt">
+    <h2>Aniruddha Sengupta</h2>
+    <p class="muted center">Founder, Chief Arbiter &amp; Player · Arena FIDE Master (AFM) · India</p>
+
+    <div class="stats">
+      <div class="stat"><strong>1576</strong><span>Rapid rating (FOA)</span></div>
+      <div class="stat"><strong>2400</strong><span>Lichess rating</span></div>
+      <div class="stat"><strong>285</strong><span>Games played</span></div>
+      <div class="stat"><strong>58%</strong><span>Win rate</span></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>Credentials</h3>
+        <ul class="facts">
+          <li><strong>Name:</strong> Aniruddha Sengupta</li>
+          <li><strong>Title:</strong> Arena FIDE Master (AFM)</li>
+          <li><strong>Role:</strong> Founder &amp; Chief Arbiter, GorkhaChess</li>
+          <li><strong>FOA Rapid rating:</strong> 1576 (highest 1603)</li>
+          <li><strong>FOA Bullet rating:</strong> 1200</li>
+          <li><strong>Lichess rating:</strong> 2400</li>
+          <li><strong>FIDE Online Arena ID:</strong> 105105358 (member since March 2026)</li>
+        </ul>
+        <h3>Notable Achievements</h3>
+        <ul class="facts">
+          <li>2 tournament victories on World Chess Arena</li>
+          <li>285 games: 166 wins, 14 draws, 105 losses, with 82% average accuracy</li>
+          <li>30 tournaments played, including the GorkhaChess "I need my title" Arena 24x7 series</li>
+          <li>Admin of the GorkhaChess Federation club on World Chess</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GAMES -->
+  <section id="games" class="section">
+    <h2>Interactive Game Viewer</h2>
+    <div class="viewer card">
+      <div class="viewer-top">
+        <select id="game-select" aria-label="Choose a game"></select>
+        <span id="game-info" class="muted small"></span>
+      </div>
+      <div class="viewer-body">
+        <div id="board"></div>
+        <div class="viewer-side">
+          <div id="moves" class="moves"></div>
+          <div class="controls">
+            <button id="btn-start" aria-label="Start">⏮</button>
+            <button id="btn-prev" aria-label="Previous">◀</button>
+            <button id="btn-next" aria-label="Next">▶</button>
+            <button id="btn-end" aria-label="End">⏭</button>
+            <button id="btn-flip" aria-label="Flip board">⇅</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="muted small">© <span id="year"></span> GorkhaChess</p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
